@@ -39,8 +39,7 @@ for i in range(steps):
     true_positions[i] = position
     measurement = position + np.random.normal(0, 2)
     measurements[i] = measurement
-    filter_velocity += sensed_acceleration * dt
-    prediction = estimate + filter_velocity * dt
+    prediction = estimate + accel_velocity * dt
     P = P + Q
     K = P / (P + R)
     estimate = prediction + K * (measurement - prediction)
