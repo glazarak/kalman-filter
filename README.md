@@ -12,14 +12,13 @@ the measurement drifts further and further off. After 20 seconds it is about
 10 m wrong, and still getting worse.
 
 **GPS.** It is jumpy and every reading is off by a couple of metres, in a random
-direction. But the *size* of that error never grows. Reading 5000 is no worse
-than reading 5.
+direction. But the *size* of that error never grows.
 
 
 ## How it works
 
 In my previous project (complementary-filter) I blended a prediction and a
-measurement with a fixed, hand-tuned weight:
+measurement with a fixed weight:
 
     estimate = a * prediction + (1 - a) * measurement     # a = 0.9, chosen by trial and error
 
@@ -36,7 +35,7 @@ computed every step instead of guessed once:
 
 Each predict step grows P (`P = P + Q`) because coasting on the accelerometer
 makes the estimate worse. Each update step shrinks P, because looking at the
-GPS makes it better. K is the comparison between the two doubts.
+GPS makes it better. K is the comparison between the two measurements.
 
 The accelerometer basically drives the predict step and the GPS drives the update step.
 
